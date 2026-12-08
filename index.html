@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>3D 圣诞树 · 免费体验版</title>
+    <meta name="description" content="3D 粒子圣诞树基础体验版，支持切换树形与星云。">
+    <meta name="theme-color" content="#081118">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./vendor/three/three.module.js",
+            "three/addons/": "./vendor/three/addons/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+        <h1>Merry Christmas</h1>
+        <div class="badge">基础体验版 · 仅含基础交互</div>
+
+        <div class="top-actions">
+            <button class="pill-btn lock-btn" id="btn-upgrade" type="button">✨ 解锁完整版</button>
+        </div>
+
+        <div class="bottom-bar">
+            <div class="action-row">
+                <button class="pill-btn is-active" id="btn-tree" type="button">🎄 聚成树</button>
+                <button class="pill-btn" id="btn-scatter" type="button">✨ 散开</button>
+            </div>
+            <div class="locked-row">
+                <button class="sub-lock-btn" data-feature="AI 隔空手势控制（握拳聚树 / 捏合看照片）" type="button">🔒 手势控树</button>
+                <button class="sub-lock-btn" data-feature="樱花粉 / 冰晶极光 / 暖冬丝绒三款限定材质" type="button">🔒 切换风格</button>
+                <button class="sub-lock-btn" data-feature="自定义添加最多 20 张专属照片并居中放大" type="button">🔒 添加20张照片</button>
+            </div>
+            <p class="tip">单指划屏旋转 · 双指缩放</p>
+        </div>
+    </div>
+
+    <div id="upsell-modal" hidden>
+        <div class="modal-card">
+            <h2>✨ 完整版专属功能</h2>
+            <p id="modal-trigger-hint" class="trigger-hint"></p>
+            <ul class="feature-list">
+                <li><strong>3 款高颜值限定材质</strong>：樱花粉玫瑰金 · 冰晶极光水晶 · 暖冬丝绒彩灯</li>
+                <li><strong>双模式互动</strong>：AI 摄像头隔空手势（握拳 / 捏合 / 张开）+ 免摄像头点击版</li>
+                <li><strong>20 张专属记忆墙</strong>：自由添加最多 20 张照片，随机居中放大 + 保存高清图</li>
+                <li><strong>专属定制体验</strong>：支持自定义祝福标题与微信扫码分享</li>
+            </ul>
+            <div class="contact-box">
+                <div class="contact-label">获取完整版 / 卡密解锁：</div>
+                <div id="contact-text" class="contact-value"></div>
+            </div>
+            <button class="pill-btn close-btn" id="btn-close-modal" type="button">继续体验基础版</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
